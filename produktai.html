@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Visi produktai — Pouchas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shop.css" />
+<style>
+.phead{padding:140px 0 24px}
+.phead h1{font-size:clamp(34px,5vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.phead p{color:var(--muted);font-size:17px;margin-top:12px;max-width:560px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:16px}
+.crumb a:hover{color:var(--brand)}
+.filters{position:sticky;top:84px;z-index:50;background:rgba(248,252,246,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:34px}
+.frow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.frow:last-child{margin-bottom:0}
+.flabel{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);min-width:84px}
+.chip{padding:9px 16px;border-radius:100px;background:var(--surface);border:1.5px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);transition:.2s var(--ease)}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ftools{margin-left:auto;display:flex;gap:12px;align-items:center}
+.fcount{font-size:13px;color:var(--muted);font-weight:600}
+.sortsel{padding:8px 12px;border-radius:100px;border:1.5px solid var(--line);background:var(--surface);font-family:inherit;font-size:13px;font-weight:600;color:var(--ink)}
+@media(max-width:680px){.flabel{min-width:100%;margin-bottom:2px}.ftools{margin-left:0;width:100%;justify-content:space-between}}
+.group{margin-bottom:48px;scroll-margin-top:200px}
+.group-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.group-head h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em}
+.group-head .gmeta{font-size:13.5px;font-weight:600;color:var(--brand);background:var(--soft);padding:5px 12px;border-radius:100px}
+.group-head .gdesc{font-size:14px;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:60px 20px;font-size:16px}
+.has-mega .mega{width:440px}
+</style>
+</head>
+<body>
+
+<header class="nav scrolled" id="nav">
+  <div class="nav-inner">
+    <a href="index-light.html" class="logo"><span class="dot"></span>POUCHAS</a>
+    <nav class="nav-links">
+      <a href="index-light.html">Pradžia</a>
+      <div class="has-mega">
+        <a href="produktai.html" class="active">Skoniai ▾</a>
+        <div class="mega">
+          <div><h6>Pagal stiprumą</h6>
+            <a href="produktai.html?mg=light"><span class="swatch" style="background:#83e24d"></span>75–77 mg · švelnūs</a>
+            <a href="produktai.html?mg=100"><span class="swatch" style="background:#10a05a"></span>100 mg · stiprūs</a>
+            <a href="produktai.html?mg=150"><span class="swatch" style="background:#0a6b4a"></span>150 mg · max</a>
+          </div>
+          <div><h6>Pagal skonį</h6>
+            <a href="produktai.html?cat=berry"><span class="swatch" style="background:#9d5cd1"></span>🍓 Vaisiai / uogos</a>
+            <a href="produktai.html?cat=mint"><span class="swatch" style="background:#36b89a"></span>❄️ Mėta</a>
+            <a href="produktai.html?cat=coffee"><span class="swatch" style="background:#c08457"></span>☕ Kava</a>
+            <a href="produktai.html?cat=cola"><span class="swatch" style="background:#d1556b"></span>🥤 Cola / saldūs</a>
+          </div>
+        </div>
+      </div>
+      <a href="index-light.html#quiz">Rask savo skonį</a>
+      <a href="index-light.html#builder">Sukurk rinkinį</a>
+      <a href="#packs">Rinkiniai</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+      <button class="icon-btn" id="navToggle" aria-label="Meniu">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <div class="crumb"><a href="index-light.html">Pradžia</a> / Visi produktai</div>
+    <span class="eyebrow">Katalogas</span>
+    <h1>Visi produktai</h1>
+    <p>26 produktai — nuo švelnių iki stipriausių rinkoje. Filtruok pagal stiprumą, skonį ar rūšį. Perkant 5+ vnt. — automatiškai −10%.</p>
+  </div>
+</section>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="frow"><span class="flabel">Stiprumas</span>
+      <button class="chip on" data-f="mg" data-v="all">Visi</button>
+      <button class="chip" data-f="mg" data-v="light">75–77 mg · švelnūs</button>
+      <button class="chip" data-f="mg" data-v="100">100 mg · stiprūs</button>
+      <button class="chip" data-f="mg" data-v="150">150 mg · max</button>
+      <div class="ftools"><span class="fcount" id="fcount"></span>
+        <select class="sortsel" id="sort"><option value="pop">Rūšiuoti: populiarumas</option><option value="asc">Kaina ↑</option><option value="desc">Kaina ↓</option></select>
+      </div>
+    </div>
+    <div class="frow"><span class="flabel">Skonis</span>
+      <button class="chip on" data-f="cat" data-v="all">Visi</button>
+      <button class="chip" data-f="cat" data-v="berry">🍓 Vaisiai / uogos</button>
+      <button class="chip" data-f="cat" data-v="mint">❄️ Mėta</button>
+      <button class="chip" data-f="cat" data-v="coffee">☕ Kava</button>
+      <button class="chip" data-f="cat" data-v="cola">🥤 Cola / saldūs</button>
+    </div>
+    <div class="frow"><span class="flabel">Rūšis</span>
+      <button class="chip on" data-f="type" data-v="all">Visi</button>
+      <button class="chip" data-f="type" data-v="single">Pavieniai</button>
+      <button class="chip" data-f="type" data-v="pack">Rinkiniai</button>
+    </div>
+  </div>
+</div>
+
+<section class="wrap" id="content"></section>
+
+<footer><div class="wrap" style="text-align:center">
+  <div class="foot-logo">POUCHAS<span style="color:var(--accent)">.</span></div>
+  <p style="color:rgba(255,255,255,.5);font-size:13px;margin-top:14px">© 2026 Pouchas · Skirta tik 18+ · Koncepcinis dizaino pavyzdys</p>
+</div></footer>
+
+<script src="shop.js"></script>
+<script>
+const S=window.Shop;
+const SINGLES=S.PRODUCTS.filter(p=>p.type==='single');
+const PACKS=S.PRODUCTS.filter(p=>p.type!=='single');
+const content=document.getElementById('content');
+const F={mg:'all',cat:'all',type:'all'};let SORT='pop';
+
+const BRANDS=[
+  {key:'iceberg',name:'Iceberg',mg:150,desc:'stipriausi rinkoje'},
+  {key:'glick',name:'Glick',mg:100,desc:'produktyvumui'},
+  {key:'camo',name:'Camo',mg:77,desc:'kasdienai'},
+  {key:'niccos',name:'Niccos',mg:75,desc:'švelnus startas'}
+];
+function matchSingle(p){
+  if(F.type==='pack')return false;
+  if(F.mg==='light'&&!(p.mg<=77))return false;
+  if(F.mg==='100'&&p.mg!==100)return false;
+  if(F.mg==='150'&&p.mg!==150)return false;
+  if(F.cat!=='all'&&S.flavorFilter(p.title)!==F.cat)return false;
+  return true;
+}
+function matchPack(p){
+  if(F.type==='single')return false;
+  if(F.mg!=='all'||F.cat!=='all')return false;
+  return true;
+}
+const filtered=()=>F.mg!=='all'||F.cat!=='all'||F.type!=='all';
+function sortList(a){
+  if(SORT==='asc')return[...a].sort((x,y)=>x.price-y.price);
+  if(SORT==='desc')return[...a].sort((x,y)=>y.price-x.price);
+  return[...a].sort((x,y)=>{const bx=S.BEST.indexOf(x.handle),by=S.BEST.indexOf(y.handle);return(bx<0?99:bx)-(by<0?99:by);});
+}
+function group(title,meta,desc,items,id){
+  return `<div class="group" ${id?`id="${id}"`:''}><div class="group-head"><h2>${title}</h2><span class="gmeta">${meta}</span><span class="gdesc">${desc}</span></div><div class="grid">${items.map(S.productCard).join('')}</div></div>`;
+}
+function render(){
+  let html='',count=0;
+  if(filtered()){
+    const list=sortList(SINGLES.filter(matchSingle).concat(PACKS.filter(matchPack)));
+    count=list.length;
+    html=count?`<div class="grid">${list.map(S.productCard).join('')}</div>`:'<div class="empty">Pagal pasirinktus filtrus nieko nerasta 🤔<br>Pabandyk kitą derinį.</div>';
+  }else{
+    const best=S.BEST.map(S.byHandle).filter(Boolean).slice(0,5);
+    html+=group('⭐ Populiariausi','TOP 5','perkamiausi pagal pardavimus',best);
+    BRANDS.forEach(b=>{html+=group(`${b.name} · ${b.mg} mg`,'5+ vnt −10%',b.desc,sortList(SINGLES.filter(s=>s.brand===b.key)));});
+    html+=group('✨ Limited Edition','riboti rinkiniai','teminiai mišiniai su nuolaida',PACKS.filter(p=>p.type==='limited'),'packs');
+    html+=group('📦 Brand Rinkiniai','sutaupyk daugiau','viso brendo skoniai vienoje dėžutėje',PACKS.filter(p=>p.type==='pack'));
+    count=S.PRODUCTS.length;
+  }
+  content.innerHTML=html;
+  document.getElementById('fcount').textContent=filtered()?`${count} produktai`:'';
+  S.bindCards(content);
+}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const f=c.dataset.f;document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(x=>x.classList.remove('on'));c.classList.add('on');F[f]=c.dataset.v;render();});
+document.getElementById('sort').onchange=e=>{SORT=e.target.value;render();};
+
+/* URL params from mega-menu */
+const qp=new URLSearchParams(location.search);
+['mg','cat','type'].forEach(k=>{const v=qp.get(k);if(v){F[k]=v;const chip=document.querySelector(`.chip[data-f="${k}"][data-v="${v}"]`);if(chip){document.querySelectorAll(`.chip[data-f="${k}"]`).forEach(x=>x.classList.remove('on'));chip.classList.add('on');}}});
+render();
+if(location.hash==='#packs')setTimeout(()=>document.getElementById('packs')?.scrollIntoView({behavior:'smooth'}),200);
+</script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Produktas — Pouchas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shop.css" />
+<style>
+.pdp{padding:128px 0 40px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:22px}
+.crumb a:hover{color:var(--brand)}
+.pdp-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.gallery{position:sticky;top:120px}
+.gmain{border-radius:28px;background:var(--gc,var(--soft));aspect-ratio:1;display:grid;place-items:center;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+.gmain img{height:78%;object-fit:contain}
+.gmain .gbadge{position:absolute;top:18px;left:18px;background:var(--ink);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:100px}
+.gthumbs{display:flex;gap:10px;margin-top:14px}
+.gthumb{width:74px;height:74px;border-radius:14px;background:var(--gc,var(--soft));display:grid;place-items:center;border:1.5px solid var(--line);cursor:pointer;overflow:hidden}
+.gthumb img{height:70%;object-fit:contain}
+.gthumb.on{border-color:var(--ink)}
+.pinfo .ptitle{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.04;margin:6px 0 10px}
+.pinfo .prate{font-size:14px;font-weight:600;color:var(--gold);margin-bottom:18px}
+.pinfo .prate a{color:var(--muted);text-decoration:underline;font-weight:500}
+.pchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pchip{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:100px;background:var(--soft);color:var(--brand)}
+.pdesc{color:var(--muted);font-size:16px;line-height:1.6;margin-bottom:24px}
+.tier-label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+.tiers-pdp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.tier-opt{border:1.5px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;transition:.18s var(--ease);position:relative;background:var(--surface)}
+.tier-opt:hover{border-color:var(--brand)}
+.tier-opt.on{border-color:var(--ink);box-shadow:0 0 0 2px rgba(15,38,28,.12)}
+.tier-opt .tq{font-size:18px;font-weight:800}
+.tier-opt .tp{font-size:13px;font-weight:600;margin-top:3px}
+.tier-opt .tsave{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--ink);font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:100px;white-space:nowrap}
+.buybar{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.buybar .btn{flex:1;justify-content:center;font-size:16px;padding:17px}
+.pbenefits{list-style:none;display:grid;gap:10px;margin-bottom:24px}
+.pbenefits li{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.pbenefits li::before{content:"✓";color:var(--brand);font-weight:800}
+.acc-item{border-top:1px solid var(--line)}
+.acc-q{width:100%;text-align:left;padding:18px 0;display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700}
+.acc-q .pm{width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:16px;transition:.3s}
+.acc-item.open .pm{transform:rotate(45deg);background:var(--brand);color:#fff}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.acc-a p{color:var(--muted);font-size:14.5px;padding-bottom:18px;line-height:1.6}
+.sec2{padding:70px 0}
+.sec2 h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.02em;margin-bottom:24px}
+/* frequently bought */
+.fbt{background:var(--surface);border-radius:28px;padding:30px;box-shadow:var(--shadow);display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.fbt-items{display:flex;gap:14px;align-items:center;flex:1;flex-wrap:wrap}
+.fbt-it{display:flex;flex-direction:column;align-items:center;gap:6px;width:110px}
+.fbt-it .ib{width:90px;height:90px;border-radius:16px;background:var(--soft);display:grid;place-items:center}
+.fbt-it img{height:72%;object-fit:contain}
+.fbt-it small{font-size:12px;font-weight:600;text-align:center}
+.fbt-plus{font-size:22px;color:var(--muted);font-weight:700}
+.fbt-cta{text-align:center}
+.fbt-cta .ft{font-size:13px;color:var(--muted)}
+.fbt-cta .fp{font-size:26px;font-weight:800;margin:4px 0 12px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--surface);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.review .stars{color:var(--gold);font-size:15px}.review p{font-size:15px;margin:12px 0 16px;line-height:1.55}
+.review .who{display:flex;align-items:center;gap:10px}.review .av{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--brand)}.review .who b{font-size:14px}.review .who small{display:block;color:var(--muted);font-size:12px}
+/* sticky mobile buy */
+.stickybuy{display:none;position:fixed;left:0;right:0;bottom:64px;z-index:90;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 16px;align-items:center;gap:12px}
+.stickybuy .sb-info{flex:1}.stickybuy .sb-info b{font-size:14px;display:block}.stickybuy .sb-info span{font-size:13px;color:var(--muted)}
+.stickybuy .btn{padding:13px 22px}
+@media(max-width:860px){.stickybuy{display:flex}}
+@media(max-width:780px){.pdp-grid{grid-template-columns:1fr;gap:28px}.gallery{position:static}.fbt{flex-direction:column;align-items:stretch}.reviews{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="nav scrolled" id="nav">
+  <div class="nav-inner">
+    <a href="index-light.html" class="logo"><span class="dot"></span>POUCHAS</a>
+    <nav class="nav-links">
+      <a href="index-light.html">Pradžia</a>
+      <a href="produktai.html">Skoniai</a>
+      <a href="index-light.html#quiz">Rask savo skonį</a>
+      <a href="index-light.html#builder">Sukurk rinkinį</a>
+      <a href="produktai.html#packs">Rinkiniai</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+      <button class="icon-btn" id="navToggle" aria-label="Meniu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="pdp"><div class="wrap" id="pdp"></div></main>
+
+<section class="sec2" id="fbtSec" style="display:none"><div class="wrap"><h2>Dažnai perka kartu</h2><div class="fbt" id="fbt"></div></div></section>
+
+<section class="sec2"><div class="wrap">
+  <h2>Atsiliepimai</h2>
+  <div class="reviews">
+    <div class="review"><div class="stars">★★★★★</div><p>"Tikrai veikia — energija ateina greitai ir laikosi. Skonis malonus, nesijaučia chemijos."</p><div class="who"><div class="av">L</div><div><b>Lukas P.</b><small>Patvirtintas pirkėjas</small></div></div></div>
+    <div class="review"><div class="stars">★★★★★</div><p>"Užsisakau jau trečią kartą. Pristatymas greitas, kokybė stabili."</p><div class="who"><div class="av">E</div><div><b>Eglė M.</b><small>Patvirtintas pirkėjas</small></div></div></div>
+    <div class="review"><div class="stars">★★★★☆</div><p>"Geras pakaitalas kavai. Vienintelis minusas — norėčiau daugiau skonių pakuotėje."</p><div class="who"><div class="av">D</div><div><b>Dovydas K.</b><small>Patvirtintas pirkėjas</small></div></div></div>
+  </div>
+  <p class="muted" style="font-size:12.5px;margin-top:16px">* Atsiliepimai — demonstraciniai. Live versijoje — tikri Judge.me atsiliepimai.</p>
+</div></section>
+
+<section class="sec2" style="padding-top:0"><div class="wrap"><h2>Tau gali patikti</h2><div class="grid" id="related"></div></div></section>
+
+<footer><div class="wrap" style="text-align:center">
+  <div class="foot-logo">POUCHAS<span style="color:var(--accent)">.</span></div>
+  <p style="color:rgba(255,255,255,.5);font-size:13px;margin-top:14px">© 2026 Pouchas · Skirta tik 18+ · Koncepcinis dizaino pavyzdys</p>
+</div></footer>
+
+<div class="stickybuy" id="stickybuy"></div>
+
+<script src="shop.js"></script>
+<script>
+const S=window.Shop;
+const handle=new URLSearchParams(location.search).get('handle')||'iceberg-watermelon-mint';
+const p=S.byHandle(handle);
+const root=document.getElementById('pdp');
+
+if(!p){
+  root.innerHTML='<div style="text-align:center;padding:60px 0"><h1 style="font-size:30px;font-weight:800">Produktas nerastas 🤔</h1><p class="muted" style="margin:14px 0 22px">Toks produktas neegzistuoja.</p><a href="produktai.html" class="btn">Į katalogą</a></div>';
+}else{
+  const c=S.CAT[S.catOf(p.title)];
+  const isSingle=p.type==='single';
+  const brandName={iceberg:'Iceberg',glick:'Glick',camo:'Camo',niccos:'Niccos',mix:'Rinkinys'}[p.brand]||'Pouchas';
+  const TIERS=[1,3,5,10];
+  document.documentElement.style.setProperty('--gc',c.s);
+  root.innerHTML=`
+  <div class="crumb"><a href="index-light.html">Pradžia</a> / <a href="produktai.html">Skoniai</a> / ${brandName} / ${p.title}</div>
+  <div class="pdp-grid">
+    <div class="gallery">
+      <div class="gmain" style="--gc:${c.s}"><span class="gbadge">${brandName}${p.mg?' · '+p.mg+' mg':''}</span><img src="${p.img}" alt="${p.title}" id="gmainImg"></div>
+      <div class="gthumbs">
+        <div class="gthumb on" style="--gc:${c.s}"><img src="${p.img}"></div>
+        <div class="gthumb" style="--gc:${c.s}"><img src="${p.img}" style="transform:scaleX(-1)"></div>
+        <div class="gthumb" style="--gc:${c.s}"><img src="${p.img}" style="transform:rotate(8deg)"></div>
+      </div>
+    </div>
+    <div class="pinfo">
+      <span class="eyebrow">${brandName}</span>
+      <h1 class="ptitle">${p.title}</h1>
+      <div class="prate">★ ${S.ratingOf(p.title)} · <a href="#">${S.reviewsOf(p.title)} atsiliepimai</a></div>
+      <div class="pchips">${p.mg?`<span class="pchip">⚡ ${p.mg} mg kofeino</span>`:''}<span class="pchip">🚫 0 g cukraus</span><span class="pchip">🔥 0 kalorijų</span>${p.mg?`<span class="pchip">☕ ≈ ${S.coffeeEq(p.mg)} espreso</span>`:''}</div>
+      <p class="pdesc">${S.descOf(p)}</p>
+      ${isSingle?`
+      <div class="tier-label">Pasirink kiekį — kuo daugiau, tuo pigiau</div>
+      <div class="tiers-pdp" id="tiers">${TIERS.map((q,i)=>{const d=S.qtyDiscount(q);const tot=p.price*q*(1-d);return `<div class="tier-opt${i===0?' on':''}" data-q="${q}">${d?`<span class="tsave">−${d*100}%</span>`:''}<div class="tq">${q} vnt.</div><div class="tp">${S.money(tot)}</div></div>`;}).join('')}</div>
+      `:''}
+      <div class="buybar">
+        <button class="btn" id="addBtn">Į krepšelį · <span id="addPrice">${S.money(p.price)}</span></button>
+      </div>
+      <ul class="pbenefits"><li>Nemokamas siuntimas nuo 25 €</li><li>Išsiuntimas tą pačią dieną (iki 14:00)</li><li>Be tabako · be cukraus · pagaminta ES</li></ul>
+      <div class="acc">
+        <div class="acc-item"><button class="acc-q">Sudėtis ir savybės <span class="pm">+</span></button><div class="acc-a"><p>Kofeinas${p.mg?' ('+p.mg+' mg)':''}, augaliniai pluoštai, kvapikliai, saldikliai. Be tabako, be nikotino, be cukraus. Vegan.</p></div></div>
+        <div class="acc-item"><button class="acc-q">Kaip vartoti <span class="pm">+</span></button><div class="acc-a"><p>Įdėk vieną paketėlį po viršutine lūpa, laikyk 10–30 min, tada išimk. Be vandens, be kramtymo. Pradedantiems — pradėk nuo silpnesnio stiprumo.</p></div></div>
+        <div class="acc-item"><button class="acc-q">Pristatymas ir grąžinimas <span class="pm">+</span></button><div class="acc-a"><p>Siuntimas Lietuvoje 1–2 d.d., nuo 25 € — nemokamas. Neatidarytas pakuotes galima grąžinti per 14 d.</p></div></div>
+      </div>
+    </div>
+  </div>`;
+
+  // qty tiers
+  let qty=1;
+  function updatePrice(){const d=isSingle?S.qtyDiscount(qty):0;const tot=p.price*qty*(1-d);document.getElementById('addPrice').textContent=S.money(tot);const sb=document.getElementById('sbPrice');if(sb)sb.textContent=S.money(tot);}
+  if(isSingle){
+    root.querySelectorAll('#tiers .tier-opt').forEach(o=>o.onclick=()=>{root.querySelectorAll('#tiers .tier-opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');qty=+o.dataset.q;updatePrice();});
+  }
+  document.getElementById('addBtn').onclick=()=>S.addToCart(p.handle,qty);
+
+  // accordion
+  root.querySelectorAll('.acc-item').forEach(it=>it.querySelector('.acc-q').onclick=()=>{const open=it.classList.contains('open');it.classList.toggle('open',!open);const a=it.querySelector('.acc-a');a.style.maxHeight=!open?a.scrollHeight+'px':'0';});
+
+  // sticky mobile buy
+  document.getElementById('stickybuy').innerHTML=`<div class="sb-info"><b>${p.title}</b><span id="sbPrice">${S.money(p.price)}</span></div><button class="btn" id="sbAdd">Į krepšelį</button>`;
+  document.getElementById('sbAdd').onclick=()=>S.addToCart(p.handle,qty);
+
+  // frequently bought together (single only)
+  if(isSingle){
+    const rel=S.relatedOf(p).slice(0,2);
+    const all=[p,...rel];
+    const totRaw=all.reduce((s,x)=>s+x.price,0);
+    const tot=totRaw*0.9; // -10% combo
+    document.getElementById('fbtSec').style.display='block';
+    document.getElementById('fbt').innerHTML=`
+      <div class="fbt-items">${all.map((x,i)=>`${i>0?'<span class="fbt-plus">+</span>':''}<div class="fbt-it"><div class="ib"><img src="${x.img}"></div><small>${x.title}</small></div>`).join('')}</div>
+      <div class="fbt-cta"><div class="ft">Visi 3 kartu <s>${S.money(totRaw)}</s></div><div class="fp">${S.money(tot)} <span style="font-size:13px;color:var(--brand);font-weight:700">−10%</span></div><button class="btn accent" id="fbtAdd">Pridėti visus 3</button></div>`;
+    document.getElementById('fbtAdd').onclick=()=>{all.forEach(x=>S.addToCart(x.handle,1));S.openCart();};
+  }
+
+  // related
+  document.getElementById('related').innerHTML=S.relatedOf(p).map(S.productCard).join('');
+  S.bindCards(document.getElementById('related'));
+  document.title=`${p.title} — Pouchas`;
+}
+</script>
+</body>
+</html>

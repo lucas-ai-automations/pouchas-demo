@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pouchas — švari energija, bet kur ir bet kada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shop.css" />
+<style>
+/* page-specific */
+.hero{padding:190px 0 50px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(16,160,90,.10),transparent 62%);top:-200px;right:-160px;z-index:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,6.6vw,86px);line-height:.98;letter-spacing:-.035em;font-weight:800}
+.hero h1 .serif{font-size:1.04em;color:var(--brand)}
+.hero p.lead{font-size:clamp(16px,1.5vw,19px);color:var(--muted);max-width:440px;margin:24px 0 18px;line-height:1.6}
+.value-chip{display:inline-flex;align-items:center;gap:8px;background:var(--soft);color:var(--brand);font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:100px;margin-bottom:28px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap;align-items:center}
+.hero-stats{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+.hstat .n{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.hstat .l{font-size:13px;color:var(--muted);margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);padding:7px 14px 7px 9px;border-radius:100px;font-size:13px;font-weight:600;margin-bottom:26px;box-shadow:var(--shadow)}
+.pill .live{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 1.8s infinite}
+.pill .stars{color:var(--gold)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero-visual{position:relative;height:520px}
+.blob{position:absolute;inset:0;margin:auto;width:380px;height:380px;border-radius:50%;background:linear-gradient(150deg,var(--lime),var(--brand) 50%,var(--teal));filter:blur(2px);top:30px;box-shadow:var(--shadow-lg)}
+.blob::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 70% 80%,rgba(131,226,77,.45),transparent 55%)}
+.float{position:absolute;width:152px;border-radius:20px;background:var(--surface);padding:12px;box-shadow:var(--shadow-lg);transition:transform .15s linear;will-change:transform}
+.float img{height:118px;object-fit:contain;width:100%}
+.float .meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 3px}
+.float .meta b{font-size:13px}.float .mg{font-size:10.5px;font-weight:700;background:var(--soft);color:var(--brand);padding:3px 7px;border-radius:6px}
+.f1{top:18px;left:6%;animation:bob 6s ease-in-out infinite}.f2{top:160px;right:2%;animation:bob 7s ease-in-out infinite .6s}.f3{bottom:6px;left:20%;animation:bob 6.5s ease-in-out infinite .3s}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.spark{position:absolute;font-size:22px;animation:bob 5s ease-in-out infinite}
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 0}
+.trust-item{display:flex;align-items:center;gap:12px;justify-content:center;font-size:14px;font-weight:600}
+.trust-item .ico{font-size:22px}.trust-item small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+@media(max-width:780px){.trust-in{grid-template-columns:1fr 1fr;gap:14px}}
+.sec{padding:90px 0}
+.sec-head{max-width:680px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(30px,4vw,50px);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:14px 0}
+.sec-head p{color:var(--muted);font-size:17px;max-width:520px}
+.quiz{background:var(--ink);color:#fff;border-radius:34px;padding:56px;position:relative;overflow:hidden}
+.quiz::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(10,163,155,.45),transparent 65%);top:-120px;right:-80px}
+.quiz::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(131,226,77,.2),transparent 65%);bottom:-120px;left:-60px}
+.quiz>*{position:relative;z-index:1}
+.quiz .eyebrow{color:var(--accent)}.quiz h2{color:#fff}
+.quiz-progress{display:flex;gap:7px;margin:30px 0 36px}
+.quiz-progress i{height:4px;flex:1;background:rgba(255,255,255,.16);border-radius:4px;overflow:hidden;position:relative}
+.quiz-progress i.done::after,.quiz-progress i.active::after{content:"";position:absolute;inset:0;background:var(--accent);border-radius:4px;animation:fill .5s var(--ease)}
+@keyframes fill{from{transform:scaleX(0);transform-origin:left}}
+.q-step{display:none}.q-step.active{display:block;animation:slidein .5s var(--ease)}
+@keyframes slidein{from{opacity:0;transform:translateX(20px)}}
+.q-step h3{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:24px}
+.q-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:680px}
+.q-opt{text-align:left;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);color:#fff;transition:.2s var(--ease);display:flex;gap:14px;align-items:center}
+.q-opt:hover{background:rgba(255,255,255,.1);border-color:rgba(131,226,77,.6);transform:translateY(-2px)}
+.q-opt .emo{font-size:26px}.q-opt b{display:block;font-size:16px}.q-opt small{color:rgba(255,255,255,.55);font-size:13px}
+.q-result{display:none;text-align:center}.q-result.active{display:block;animation:slidein .5s var(--ease)}
+.q-result .card{background:#fff;color:var(--ink);border-radius:24px;padding:30px;max-width:420px;margin:18px auto 0;box-shadow:var(--shadow-lg)}
+.q-result .card img{height:180px;object-fit:contain;margin:0 auto 16px}.q-result .card h4{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.q-restart{margin-top:18px;color:rgba(255,255,255,.6);font-size:14px;text-decoration:underline;cursor:pointer;background:none}
+.builder{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+.builder-pool{background:var(--surface);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.pool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-height:520px;overflow:auto;padding-right:6px}
+.pool-item{border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center;transition:.2s var(--ease);cursor:pointer;position:relative;background:#fff}
+.pool-item:hover{border-color:var(--brand);transform:translateY(-2px)}
+.pool-item .imgbx{background:var(--cs,var(--soft));border-radius:10px;padding:8px;margin-bottom:8px}
+.pool-item img{height:62px;object-fit:contain;margin:0 auto}.pool-item b{font-size:13px;display:block;line-height:1.2}.pool-item small{color:var(--muted);font-size:11.5px}
+.pool-item .qbadge{position:absolute;top:-8px;right:-8px;background:var(--brand);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;transform:scale(0);transition:.25s var(--ease);z-index:2}
+.pool-item.sel{border-color:var(--brand);box-shadow:0 0 0 2px rgba(16,160,90,.18)}.pool-item.sel .qbadge{transform:scale(1)}
+.summary{background:var(--ink);color:#fff;border-radius:var(--radius);padding:26px;position:sticky;top:120px}
+.summary h3{font-size:20px;font-weight:700;margin-bottom:4px}
+.tiers{display:flex;gap:6px;margin:18px 0}
+.tier{flex:1;text-align:center;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.06);border:1.5px solid transparent;transition:.25s}
+.tier.active{border-color:var(--accent);background:rgba(131,226,77,.16)}.tier b{display:block;font-size:16px;color:var(--accent)}.tier small{font-size:11px;color:rgba(255,255,255,.6)}
+.sum-rows{margin:18px 0;max-height:180px;overflow:auto}
+.sum-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sum-row .x{color:rgba(255,255,255,.45);cursor:pointer;padding:0 6px}.sum-row .x:hover{color:#fff}
+.sum-empty{color:rgba(255,255,255,.4);font-size:14px;text-align:center;padding:30px 0}
+.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0;font-size:15px}
+.sum-total .big{font-size:30px;font-weight:800;letter-spacing:-.02em}.sum-total .was{color:rgba(255,255,255,.45);text-decoration:line-through;font-size:15px;margin-left:8px}
+.save-tag{background:var(--accent);color:var(--ink);font-size:12px;font-weight:800;padding:3px 9px;border-radius:7px}
+.flavors{position:relative}
+.flavors-glow{position:absolute;top:120px;left:50%;transform:translateX(-50%);width:760px;height:520px;border-radius:50%;background:radial-gradient(circle,var(--fl),transparent 62%);opacity:.10;filter:blur(20px);transition:background .5s var(--ease);pointer-events:none;z-index:0}
+.flavors .wrap{position:relative;z-index:1}
+.tabs{display:inline-flex;gap:6px;background:var(--surface);border:1px solid var(--line);padding:6px;border-radius:100px;margin-bottom:34px;box-shadow:var(--shadow);flex-wrap:wrap}
+.tab{padding:11px 22px;border-radius:100px;font-weight:600;font-size:14.5px;color:var(--muted);transition:.25s var(--ease)}
+.tab.on{background:var(--ink);color:#fff}
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:var(--surface);border-radius:34px;padding:46px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.spot.rev{direction:rtl}.spot.rev>*{direction:ltr}
+.spot .spot-img{border-radius:24px;background:var(--soft);aspect-ratio:1;display:grid;place-items:center;overflow:hidden;position:relative}
+.spot .spot-img img{height:84%;object-fit:contain}
+.spot .badge-float{position:absolute;top:18px;left:18px;background:var(--accent);color:var(--ink);font-weight:800;font-size:13px;padding:7px 13px;border-radius:100px;box-shadow:var(--shadow)}
+.spot h3{font-size:clamp(26px,3.4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:12px 0 14px}
+.spot p{color:var(--muted);font-size:16px;margin-bottom:22px;max-width:420px}
+.spot .pricebox{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
+.spot .pricebox .now{font-size:34px;font-weight:800;letter-spacing:-.02em}.spot .pricebox .was{color:var(--muted);text-decoration:line-through;font-size:18px}
+.spot .pricebox .save{background:var(--accent);color:var(--ink);font-size:12px;font-weight:800;padding:4px 10px;border-radius:8px}
+.spot ul{list-style:none;margin:0 0 24px;display:grid;gap:9px}.spot ul li{font-size:14.5px;display:flex;gap:9px;align-items:center}.spot ul li::before{content:"✓";color:var(--brand);font-weight:800}
+.calc{background:var(--surface);border-radius:34px;padding:56px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.calc-controls label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);display:block;margin-bottom:14px}
+.seg{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
+.seg button{padding:10px 18px;border-radius:100px;background:var(--bg);font-weight:600;font-size:14px;transition:.2s;border:1.5px solid var(--line)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+input[type=range]{-webkit-appearance:none;width:100%;height:6px;border-radius:6px;background:var(--soft);outline:none;margin:8px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--brand);cursor:pointer;box-shadow:0 4px 12px rgba(16,160,90,.4);transition:.15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+.range-val{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.calc-viz{text-align:center}.calc-big{font-size:clamp(56px,8vw,90px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--brand)}
+.calc-big small{display:block;font-size:16px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:8px}
+.cans{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:24px;max-width:320px;margin-left:auto;margin-right:auto}
+.can{font-size:26px;animation:pop .4s var(--ease) both}@keyframes pop{from{transform:scale(0) translateY(10px);opacity:0}}
+.calc-note{margin-top:22px;font-size:14px;color:var(--muted)}
+.proof-band{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:24px;padding:34px;margin-bottom:34px}
+.proof-band .ps{text-align:center}.proof-band .ps .n{font-size:34px;font-weight:800;letter-spacing:-.02em}.proof-band .ps .n .accent{color:var(--lime)}.proof-band .ps .l{font-size:13px;color:rgba(255,255,255,.6);margin-top:2px}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--surface);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.review .stars{color:var(--gold);font-size:15px;letter-spacing:1px}.review p{font-size:15px;margin:12px 0 16px;line-height:1.55}
+.review .who{display:flex;align-items:center;gap:10px}.review .av{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--brand)}.review .who b{font-size:14px}.review .who small{display:block;color:var(--muted);font-size:12px}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.edu-card{background:var(--surface);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);transition:.3s var(--ease)}.edu-card:hover{transform:translateY(-4px)}
+.edu-card .num{font-family:"Instrument Serif",serif;font-style:italic;font-size:48px;color:var(--brand);line-height:1}.edu-card h4{font-size:20px;font-weight:700;margin:14px 0 8px;letter-spacing:-.01em}.edu-card p{color:var(--muted);font-size:15px}
+.faq{max-width:760px;margin:0 auto}.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;text-align:left;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.faq-q .pm{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:18px;transition:.3s var(--ease)}
+.faq-item.open .pm{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}.faq-a p{color:var(--muted);font-size:15.5px;padding-bottom:22px;line-height:1.6}
+.news{background:linear-gradient(135deg,var(--brand),var(--teal));color:#fff;border-radius:34px;padding:56px;text-align:center;position:relative;overflow:hidden}
+.news::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(131,226,77,.35),transparent 60%);top:-140px;right:-80px}
+.news>*{position:relative;z-index:1}.news h2{font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-.03em}.news p{opacity:.85;font-size:17px;margin:14px auto 26px;max-width:440px}
+.news-form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap}.news-form input{flex:1;min-width:200px;padding:15px 20px;border-radius:100px;border:none;font-size:15px;font-family:inherit}.news-form input:focus{outline:2px solid var(--accent)}
+@media(max-width:980px){.hero{padding:150px 0 30px}.hero-grid{grid-template-columns:1fr}.hero-visual{height:380px;margin-top:10px}.builder{grid-template-columns:1fr}.summary{position:static}.calc{grid-template-columns:1fr;padding:36px}.spot{grid-template-columns:1fr;padding:30px}.spot.rev{direction:ltr}.reviews{grid-template-columns:1fr}.edu{grid-template-columns:1fr}.q-opts{grid-template-columns:1fr}.quiz{padding:34px 24px}.pool-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sec{padding:60px 0}.news,.calc{padding:30px 22px}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index-light.html" class="logo"><span class="dot"></span>POUCHAS</a>
+    <nav class="nav-links">
+      <div class="has-mega">
+        <a href="produktai.html">Skoniai ▾</a>
+        <div class="mega">
+          <div><h6>Pagal stiprumą</h6>
+            <a href="produktai.html?mg=light"><span class="swatch" style="background:#83e24d"></span>75–77 mg · švelnūs</a>
+            <a href="produktai.html?mg=100"><span class="swatch" style="background:#10a05a"></span>100 mg · stiprūs</a>
+            <a href="produktai.html?mg=150"><span class="swatch" style="background:#0a6b4a"></span>150 mg · max</a>
+          </div>
+          <div><h6>Pagal skonį</h6>
+            <a href="produktai.html?cat=berry"><span class="swatch" style="background:#9d5cd1"></span>🍓 Vaisiai / uogos</a>
+            <a href="produktai.html?cat=mint"><span class="swatch" style="background:#36b89a"></span>❄️ Mėta</a>
+            <a href="produktai.html?cat=coffee"><span class="swatch" style="background:#c08457"></span>☕ Kava</a>
+            <a href="produktai.html?cat=cola"><span class="swatch" style="background:#d1556b"></span>🥤 Cola / saldūs</a>
+          </div>
+        </div>
+      </div>
+      <a href="#quiz">Rask savo skonį</a>
+      <a href="#builder">Sukurk rinkinį</a>
+      <a href="produktai.html#packs">Rinkiniai</a>
+      <a href="#calc">Skaičiuoklė</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+      <button class="icon-btn" id="navToggle" aria-label="Meniu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="live"></span><span class="stars">★★★★★</span> 1775+ klientų · 4,9 įvertinimas</span>
+      <h1>Švari energija,<br><span class="serif">bet kur</span> ir bet kada.</h1>
+      <p class="lead">Kofeino paketėliai vietoj kavos ir energetinių. Be cukraus, be kalorijų — tik tiek energijos, kiek tau reikia. 75–150&nbsp;mg per paketėlį.</p>
+      <span class="value-chip">🔋 1 Pouchas ≈ iki 2 espreso · iki 3× pigiau nei energetiniai</span>
+      <div class="hero-cta">
+        <a href="produktai.html" class="btn">Pirkti skonius</a>
+        <a href="#quiz" class="btn ghost">Rask savo skonį →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="n">26</div><div class="l">skoniai ir rinkiniai</div></div>
+        <div class="hstat"><div class="n">0g</div><div class="l">cukraus · 0 kalorijų</div></div>
+        <div class="hstat"><div class="n">24h</div><div class="l">išsiuntimas tą pačią dieną</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="blob"></div>
+      <span class="spark" style="top:40px;right:30%">⚡</span>
+      <span class="spark" style="bottom:60px;right:12%;animation-delay:1s">✦</span>
+      <div class="float f1" data-depth="2" id="hf1"></div>
+      <div class="float f2" data-depth="3.5" id="hf2"></div>
+      <div class="float f3" data-depth="1.4" id="hf3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap trust-in">
+    <div class="trust-item"><span class="ico">⚡</span><span>Tos pačios dienos siuntimas<small>užsakyk iki 14:00</small></span></div>
+    <div class="trust-item"><span class="ico">★</span><span>1775+ klientų<small>4,9/5 įvertinimas</small></span></div>
+    <div class="trust-item"><span class="ico">🔒</span><span>Patikrinta kokybė<small>pagaminta ES</small></span></div>
+    <div class="trust-item"><span class="ico">🚚</span><span>Nemokamas siuntimas<small>nuo 25&nbsp;€</small></span></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<section class="sec" id="quiz">
+  <div class="wrap reveal">
+    <div class="quiz">
+      <span class="eyebrow">Personalu</span>
+      <h2 style="font-size:clamp(28px,4vw,46px);letter-spacing:-.03em;margin-top:12px;font-weight:800">Rask savo idealų skonį per 20 sekundžių</h2>
+      <div class="quiz-progress" id="qProgress"><i></i><i></i><i></i></div>
+      <div class="q-step active" data-step="0"><h3>Kiek tau reikia energijos?</h3><div class="q-opts">
+        <button class="q-opt" data-key="mg" data-val="50"><span class="emo">🌿</span><span><b>Lengvas startas</b><small>~50 mg · švelnu</small></span></button>
+        <button class="q-opt" data-key="mg" data-val="77"><span class="emo">⚡</span><span><b>Vidutiniškai</b><small>~75 mg · kasdienai</small></span></button>
+        <button class="q-opt" data-key="mg" data-val="100"><span class="emo">🔥</span><span><b>Stipriai</b><small>~100 mg · produktyvumui</small></span></button>
+        <button class="q-opt" data-key="mg" data-val="150"><span class="emo">🚀</span><span><b>Maksimaliai</b><small>~150 mg · prieš treniruotę</small></span></button>
+      </div></div>
+      <div class="q-step" data-step="1"><h3>Koks skonio profilis tavo?</h3><div class="q-opts">
+        <button class="q-opt" data-key="flavor" data-val="berry"><span class="emo">🍓</span><span><b>Vaisiai &amp; uogos</b><small>saldu, gaivu</small></span></button>
+        <button class="q-opt" data-key="flavor" data-val="mint"><span class="emo">❄️</span><span><b>Mėta &amp; vėsa</b><small>gaivinantis</small></span></button>
+        <button class="q-opt" data-key="flavor" data-val="coffee"><span class="emo">☕</span><span><b>Kava &amp; saldumynai</b><small>kaip latte</small></span></button>
+        <button class="q-opt" data-key="flavor" data-val="cola"><span class="emo">🥤</span><span><b>Cola &amp; gazuoti</b><small>klasika</small></span></button>
+      </div></div>
+      <div class="q-step" data-step="2"><h3>Kada dažniausiai vartosi?</h3><div class="q-opts">
+        <button class="q-opt" data-key="when" data-val="morning"><span class="emo">🌅</span><span><b>Ryte vietoj kavos</b><small>žadina</small></span></button>
+        <button class="q-opt" data-key="when" data-val="work"><span class="emo">💻</span><span><b>Darbe / mokslams</b><small>fokusui</small></span></button>
+        <button class="q-opt" data-key="when" data-val="gym"><span class="emo">🏋️</span><span><b>Prieš treniruotę</b><small>pumpui</small></span></button>
+        <button class="q-opt" data-key="when" data-val="gaming"><span class="emo">🎮</span><span><b>Gaming / vakare</b><small>reakcijai</small></span></button>
+      </div></div>
+      <div class="q-result" id="qResult"><span class="eyebrow">Tavo atitikmuo</span><div class="card" id="qResultCard"></div><button class="q-restart" id="qRestart">↺ Pradėti iš naujo</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section class="sec" id="builder" style="padding-top:20px;background:linear-gradient(180deg,transparent,var(--soft) 30%,var(--soft) 70%,transparent)">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Sukurk savo rinkinį · −15%</span><h2>Tavo dėžutė, tavo skoniai</h2><p>Surink savo skonių mišinį. Kuo daugiau — tuo didesnė nuolaida. 3+ vnt. ir nemokamas siuntimas garantuotas.</p></div>
+    <div class="builder reveal">
+      <div class="builder-pool"><div class="pool-grid" id="poolGrid"></div></div>
+      <div class="summary">
+        <h3>Tavo rinkinys 📦</h3>
+        <div class="tiers" id="tiers"><div class="tier" data-min="3"><b>3+</b><small>bazinė kaina</small></div><div class="tier" data-min="5"><b>5+</b><small>−10%</small></div><div class="tier" data-min="8"><b>8+</b><small>−15%</small></div></div>
+        <div class="sum-rows" id="sumRows"><div class="sum-empty">Pridėk skonių iš kairės →</div></div>
+        <div class="sum-total"><span>Iš viso <span id="sumCount" style="color:rgba(255,255,255,.55)">(0 vnt.)</span></span><span><span class="big" id="sumPrice">0,00 €</span><span class="was" id="sumWas" style="display:none"></span></span></div>
+        <div id="sumSave" style="text-align:right;margin-bottom:16px;display:none"><span class="save-tag" id="sumSaveTag"></span></div>
+        <button class="btn accent" style="width:100%;justify-content:center" id="addBundle">Pridėti rinkinį į krepšelį</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVORS -->
+<section class="sec flavors" id="flavors">
+  <div class="flavors-glow" id="flavorsGlow"></div>
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Katalogas</span><h2>Rask savo skonį</h2><p>Populiariausi skoniai. Pasirink kiekį iškart ant kortelės — kuo daugiau, tuo pigiau.</p></div>
+    <div class="tabs reveal" id="tabs">
+      <button class="tab on" data-tab="best">⭐ Bestselleriai</button>
+      <a class="tab" href="produktai.html">Visi skoniai →</a>
+      <a class="tab" href="produktai.html#packs">Rinkiniai →</a>
+    </div>
+    <div class="grid reveal" id="flavorGrid"></div>
+    <div style="text-align:center;margin-top:38px"><a href="produktai.html" class="btn ghost">Žiūrėti visus 26 produktus →</a></div>
+  </div>
+</section>
+
+<!-- DISCOVERY SPOTLIGHT -->
+<section class="sec" style="padding-top:10px"><div class="wrap"><div class="spot reveal" id="discoverySpot"></div></div></section>
+<!-- BUNDLE SPOTLIGHT -->
+<section class="sec" id="packs" style="padding-top:10px"><div class="wrap"><div class="spot rev reveal" id="bundleSpot"></div></div></section>
+
+<!-- CALCULATOR -->
+<section class="sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Kofeino skaičiuoklė</span><h2>Kiek energetinių tavo dienoje?</h2><p>Pažaisk su slankikliu — pamatysi, kiek energetinių gėrimų atstoja tavo Pouchai ir kiek sutaupai.</p></div>
+    <div class="calc reveal">
+      <div class="calc-controls">
+        <label>Pasirink stiprumą</label>
+        <div class="seg" id="calcSeg"><button data-mg="50">50 mg</button><button data-mg="77" class="on">77 mg</button><button data-mg="100">100 mg</button><button data-mg="150">150 mg</button></div>
+        <label>Kiek paketėlių per dieną?</label>
+        <input type="range" id="calcRange" min="1" max="8" value="2" />
+        <div class="range-val"><span>1</span><span id="calcRangeVal" style="font-weight:700;color:var(--ink)">2 paketėliai</span><span>8</span></div>
+        <p class="calc-note">1 energetinis gėrimas (250 ml) ≈ 80 mg kofeino. Skaičiuojama pagal pasirinktą stiprumą.</p>
+      </div>
+      <div class="calc-viz"><div class="calc-big"><span id="calcCans">2,5</span>×<small>energetinių gėrimų per dieną</small></div><div class="cans" id="calcCansViz"></div><div class="calc-note" id="calcMoney"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="sec" style="padding-top:10px">
+  <div class="wrap">
+    <div class="proof-band reveal"><div class="ps"><div class="n">1775<span class="accent">+</span></div><div class="l">patenkintų klientų</div></div><div class="ps"><div class="n">4,9<span class="accent">★</span></div><div class="l">vidutinis įvertinimas</div></div><div class="ps"><div class="n">26</div><div class="l">skonių pasirinkimui</div></div><div class="ps"><div class="n">24h</div><div class="l">išsiuntimas</div></div></div>
+    <div class="reviews reveal">
+      <div class="review"><div class="stars">★★★★★</div><p>"Geriausia alternatyva kavai darbe. Jokio drebulio, tik švari energija. Watermelon Mint — top."</p><div class="who"><div class="av">M</div><div><b>Mantas K.</b><small>Patvirtintas pirkėjas</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Užsisakiau rinkinį pabandyti skonius — užkabino. Pristatė kitą dieną, viskas super."</p><div class="who"><div class="av">G</div><div><b>Gabija R.</b><small>Patvirtintas pirkėjas</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"Prieš treniruotę 150mg ir esu pasiruošęs. Daug pigiau nei energetiniai. Rekomenduoju."</p><div class="who"><div class="av">T</div><div><b>Tomas V.</b><small>Patvirtintas pirkėjas</small></div></div></div>
+    </div>
+    <p class="muted" style="text-align:center;font-size:12.5px;margin-top:16px">* Atsiliepimai — demonstraciniai. Live versijoje — tikri Judge.me atsiliepimai.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="sec-head reveal"><span class="eyebrow">Kaip veikia</span><h2>Trys žingsniai iki energijos</h2></div>
+  <div class="edu reveal"><div class="edu-card"><div class="num">01</div><h4>Įdėk po lūpa</h4><p>Įdėk vieną paketėlį po viršutine lūpa. Be vandens, be kramtymo — tiesiog laikyk.</p></div><div class="edu-card"><div class="num">02</div><h4>Laikyk 10–30 min</h4><p>Kofeinas pamažu atsipalaiduoja. Pajusi švarią, stabilią energiją be staigaus kritimo.</p></div><div class="edu-card"><div class="num">03</div><h4>Išimk ir mėgaukis</h4><p>Baigus — tiesiog išimk. Jokio cukraus, kalorijų ar lipnių skardinių.</p></div></div>
+</div></section>
+
+<!-- FAQ -->
+<section class="sec" style="padding-top:20px"><div class="wrap"><div class="sec-head reveal" style="margin:0 auto 42px;text-align:center"><span class="eyebrow">D.U.K.</span><h2>Dažniausi klausimai</h2></div>
+  <div class="faq reveal" id="faq">
+    <div class="faq-item"><button class="faq-q">Kas yra kofeino paketėlis? <span class="pm">+</span></button><div class="faq-a"><p>Mažas paketėlis su kofeinu, dedamas po viršutine lūpa. Kofeinas pamažu patenka į organizmą — gauni energiją be kavos, be cukraus ir be kalorijų, bet kur ir bet kada.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Kiek kofeino viename paketėlyje? <span class="pm">+</span></button><div class="faq-a"><p>Nuo 50 mg (švelnu) iki 150 mg (stipriausi rinkoje). Palyginimui — vienas espreso ~80 mg. Pasinaudok skaičiuokle arba quiz'u.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Kaip vartoti? <span class="pm">+</span></button><div class="faq-a"><p>Įdėk paketėlį po viršutine lūpa, laikyk 10–30 min ir išimk. Be vandens, be kramtymo. Stabili energija be staigaus „nukritimo".</p></div></div>
+    <div class="faq-item"><button class="faq-q">Kada gausiu užsakymą? <span class="pm">+</span></button><div class="faq-a"><p>Užsakymus iki 14:00 išsiunčiame tą pačią dieną. Pristatymas Lietuvoje 1–2 d.d. Nuo 25 € — siuntimas nemokamas.</p></div></div>
+    <div class="faq-item"><button class="faq-q">Ar galiu pasirinkti kelis skonius? <span class="pm">+</span></button><div class="faq-a"><p>Taip! „Sukurk savo rinkinį" — susidėk bet kuriuos skonius ir gauk iki −15%. Arba rinkis paruoštus rinkinius.</p></div></div>
+  </div>
+</div></section>
+
+<!-- NEWSLETTER -->
+<section class="sec" style="padding-top:10px"><div class="wrap"><div class="news reveal"><span class="eyebrow" style="color:var(--accent)">−10% pirmam užsakymui</span><h2>Prisijunk prie Pouchas</h2><p>Palik el. paštą ir gauk −10% kodą pirmam užsakymui + naujienas apie naujus skonius.</p>
+  <form class="news-form" id="newsForm"><input type="email" placeholder="tavo@paštas.lt" required /><button class="btn accent" type="submit">Gauti −10%</button></form></div></div></section>
+
+<!-- FOOTER -->
+<footer><div class="wrap">
+  <div class="foot-top">
+    <div><div class="foot-logo">POUCHAS<span style="color:var(--accent)">.</span></div><p style="color:rgba(255,255,255,.6);margin-top:14px;font-size:14.5px;max-width:280px">Švari energija paketėlyje. Bet kur, bet kada — be cukraus ir be kalorijų.</p></div>
+    <div><h5>Parduotuvė</h5><a href="produktai.html">Visi skoniai</a><a href="#builder">Sukurk rinkinį</a><a href="#quiz">Rask savo skonį</a><a href="produktai.html#packs">Rinkiniai</a></div>
+    <div><h5>Info</h5><a href="#faq">D.U.K.</a><a href="#">Pristatymas</a><a href="#">Kontaktai</a><a href="#calc">Kofeino skaičiuoklė</a></div>
+    <div><h5>Sek mus</h5><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Pouchas · Skirta tik 18+ asmenims · Sudėtyje yra kofeino</span><span>Koncepcinis dizaino pavyzdys — nesusijęs su live parduotuve</span></div>
+</div></footer>
+
+<script src="shop.js"></script>
+<script>
+const S=window.Shop;
+const SINGLES=S.PRODUCTS.filter(p=>p.type==='single');
+const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* nav scroll */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30));
+
+/* hero floats + parallax */
+const heroPick=[...SINGLES].sort((a,b)=>a.title.localeCompare(b.title));
+function fillFloat(el,p){if(p)el.innerHTML=`<img src="${p.img}" alt=""><div class="meta"><b>${p.title}</b><span class="mg">${p.mg}mg</span></div>`;}
+fillFloat(hf1,heroPick.find(p=>p.mg<=77)||heroPick[0]);
+fillFloat(hf2,heroPick.find(p=>p.mg>=150)||heroPick[1]);
+fillFloat(hf3,heroPick.find(p=>p.mg===100)||heroPick[2]);
+const hv=document.getElementById('heroVisual');
+if(!reduceMotion){
+  hv.addEventListener('mousemove',e=>{const r=hv.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;hv.querySelectorAll('.float').forEach(f=>{const d=+f.dataset.depth;f.style.transform=`translate(${x*d*10}px,${y*d*10}px)`;});});
+  hv.addEventListener('mouseleave',()=>hv.querySelectorAll('.float').forEach(f=>f.style.transform=''));
+}
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* flavors */
+const flavorGrid=document.getElementById('flavorGrid');
+function renderBest(){
+  const list=S.BEST.map(S.byHandle).filter(Boolean).slice(0,8);
+  flavorGrid.innerHTML=list.map(S.productCard).join('');
+  S.bindCards(flavorGrid);
+}
+document.querySelectorAll('#tabs .tab[data-tab]').forEach(t=>t.onclick=()=>{document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderBest();});
+renderBest();
+
+/* spotlights */
+const discovery={title:"Discovery rinkinys",price:22.99,compare:26.75,img:"https://cdn.shopify.com/s/files/1/0925/2998/3811/files/discovery-final.png?v=1779921166"};
+document.getElementById('discoverySpot').innerHTML=`
+  <div class="spot-img"><span class="badge-float">🆕 Naujokams</span><img src="${discovery.img}" alt="Discovery"></div>
+  <div><span class="eyebrow">Nežinai nuo ko pradėti?</span><h3>Išbandyk 4 skonius už mažiau</h3>
+  <p>Idealu pirmam kartui — keturi populiariausi skoniai vienoje dėžutėje. Atrask favoritą be rizikos.</p>
+  <div class="pricebox"><span class="now">${S.money(discovery.price)}</span><span class="was">${S.money(discovery.compare)}</span><span class="save">−14%</span></div>
+  <ul><li>4 skirtingi skoniai</li><li>Skirtingi stiprumai</li><li>Nemokamas siuntimas</li></ul>
+  <button class="btn" id="addDiscovery">Pridėti į krepšelį</button></div>`;
+document.getElementById('addDiscovery').onclick=()=>{S.addCustom(discovery);S.openCart();};
+const bs=S.byHandle('bestselleriu-rinkinys');
+document.getElementById('bundleSpot').innerHTML=`
+  <div class="spot-img"><span class="badge-float">⭐ Populiariausias</span><img src="${bs.img}" alt="${bs.title}"></div>
+  <div><span class="eyebrow">Klientų #1 pasirinkimas</span><h3>BestSeller'ių rinkinys</h3>
+  <p>Keturi perkamiausi skoniai pagal realius pardavimus: Bubble Gum, Watermelon Mint, Static Passion, Mix Berries. Saugiausias pasirinkimas.</p>
+  <div class="pricebox"><span class="now">${S.money(bs.price)}</span><span class="was">${S.money(bs.compare)}</span><span class="save">−14%</span></div>
+  <ul><li>Top 4 pagal pardavimus</li><li>Įvairūs stiprumai</li><li>Nemokamas siuntimas</li></ul>
+  <button class="btn dark" id="addBundleSpot">Pridėti į krepšelį</button></div>`;
+document.getElementById('addBundleSpot').onclick=()=>S.addToCart('bestselleriu-rinkinys',1);
+
+/* quiz */
+const answers={};let step=0;
+const steps=document.querySelectorAll('.q-step'),prog=document.querySelectorAll('#qProgress i');
+function setStep(s){steps.forEach(st=>st.classList.toggle('active',+st.dataset.step===s));prog.forEach((p,i)=>{p.classList.toggle('done',i<s);p.classList.toggle('active',i===s);});document.getElementById('qResult').classList.remove('active');}
+prog[0].classList.add('active');
+document.querySelectorAll('.q-opt').forEach(opt=>opt.onclick=()=>{answers[opt.dataset.key]=opt.dataset.val;if(step<2){step++;setStep(step);}else showResult();});
+function showResult(){
+  steps.forEach(st=>st.classList.remove('active'));prog.forEach(p=>p.classList.add('done'));
+  const targetMg=+answers.mg;
+  let best=SINGLES.map(p=>{let sc=0;sc-=Math.abs(p.mg-targetMg)/30;if(S.catOf(p.title)===answers.flavor)sc+=3;if(answers.when==='gym'&&p.mg>=120)sc+=1.5;if(answers.when==='morning'&&S.catOf(p.title)==='coffee')sc+=1.5;if(answers.when==='gaming'&&p.mg>=100)sc+=1;return{p,sc};}).sort((a,b)=>b.sc-a.sc)[0].p;
+  const reason={morning:'idealus ryto startui',work:'fokusui darbe',gym:'energijai prieš treniruotę',gaming:'reakcijai gaming metu'};
+  document.getElementById('qResultCard').innerHTML=`<img src="${best.img}" alt="${best.title}"><span class="mg-chip" style="position:static;display:inline-block;margin-bottom:8px">${best.mg} mg kofeino</span><h4>${best.title}</h4><p class="muted" style="margin:8px 0 18px">Tavo atitikmuo — ${reason[answers.when]||'tavo poreikiams'}.</p><div style="display:flex;gap:10px;justify-content:center;align-items:center"><span style="font-size:22px;font-weight:800">${S.money(best.price)}</span><a href="produktas.html?handle=${best.handle}" class="btn ghost sm">Peržiūrėti</a><button class="btn accent sm" id="quizAdd">Į krepšelį +</button></div>`;
+  document.getElementById('qResult').classList.add('active');
+  document.getElementById('quizAdd').onclick=()=>S.addToCart(best.handle,1);
+}
+document.getElementById('qRestart').onclick=()=>{step=0;setStep(0);prog.forEach((p,i)=>p.classList.toggle('active',i===0));};
+
+/* builder */
+const pool=document.getElementById('poolGrid');const bundle={};
+pool.innerHTML=SINGLES.map((p,i)=>{const c=S.CAT[S.catOf(p.title)];return `<div class="pool-item" data-i="${i}" style="--cs:${c.s}"><span class="qbadge">0</span><div class="imgbx"><img src="${p.img}" alt="${p.title}"></div><b>${p.title}</b><small>${p.mg}mg · ${S.money(p.price)}</small></div>`;}).join('');
+function bstats(){let count=0,base=0;Object.entries(bundle).forEach(([i,q])=>{count+=q;base+=SINGLES[i].price*q;});let disc=count>=8?.15:count>=5?.10:0;return{count,base,disc,final:base*(1-disc)};}
+function renderBundle(){
+  const{count,base,disc,final}=bstats();
+  [...pool.children].forEach((el,i)=>{const q=bundle[i]||0;el.classList.toggle('sel',q>0);el.querySelector('.qbadge').textContent=q;});
+  document.querySelectorAll('#tiers .tier').forEach(t=>t.classList.remove('active'));
+  let r=count>=8?'8':count>=5?'5':count>=3?'3':null;if(r)document.querySelector(`#tiers .tier[data-min="${r}"]`).classList.add('active');
+  const rows=document.getElementById('sumRows'),en=Object.entries(bundle).filter(([,q])=>q>0);
+  rows.innerHTML=en.length?en.map(([i,q])=>`<div class="sum-row"><span>${q}× ${SINGLES[i].title}</span><span>${S.money(SINGLES[i].price*q)} <span class="x" data-i="${i}">✕</span></span></div>`).join(''):'<div class="sum-empty">Pridėk skonių iš kairės →</div>';
+  rows.querySelectorAll('.x').forEach(x=>x.onclick=()=>{delete bundle[x.dataset.i];renderBundle();});
+  document.getElementById('sumCount').textContent=`(${count} vnt.)`;document.getElementById('sumPrice').textContent=S.money(final);
+  const was=document.getElementById('sumWas'),sv=document.getElementById('sumSave');
+  if(disc>0){was.style.display='inline';was.textContent=S.money(base);sv.style.display='block';document.getElementById('sumSaveTag').textContent=`Sutaupai ${S.money(base-final)} · −${disc*100}%`;}else{was.style.display='none';sv.style.display='none';}
+}
+[...pool.children].forEach((el,i)=>el.onclick=()=>{bundle[i]=(bundle[i]||0)+1;renderBundle();});
+document.getElementById('addBundle').onclick=()=>{const{count,final}=bstats();if(count<3){S.toast('Pasirink bent 3 skonius 📦');return;}S.addCustom({title:`Custom rinkinys (${count} vnt.)`,price:+final.toFixed(2),img:SINGLES[Object.keys(bundle)[0]].img});Object.keys(bundle).forEach(k=>delete bundle[k]);renderBundle();S.openCart();};
+renderBundle();
+
+/* faq */
+document.querySelectorAll('#faq .faq-item').forEach(item=>item.querySelector('.faq-q').onclick=()=>{const open=item.classList.contains('open');document.querySelectorAll('#faq .faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-a').style.maxHeight='0';});if(!open){item.classList.add('open');const a=item.querySelector('.faq-a');a.style.maxHeight=a.scrollHeight+'px';}});
+
+/* calculator */
+let calcMg=77,calcP=2;const EDM=80,PPD=2.2,PPP=0.92;
+function renderCalc(){const tot=calcMg*calcP,cans=tot/EDM;document.getElementById('calcCans').textContent=cans.toFixed(1).replace('.',',');const viz=document.getElementById('calcCansViz'),full=Math.round(cans);viz.innerHTML=Array.from({length:Math.min(full,12)},(_,i)=>`<span class="can" style="animation-delay:${i*0.05}s">🥤</span>`).join('')+(full>12?` <span style="align-self:center;font-weight:700">+${full-12}</span>`:'');document.getElementById('calcMoney').innerHTML=`Per mėnesį: <b style="color:var(--ink)">~${(calcP*PPP*30).toFixed(0)} €</b> su Pouchas vs <b style="text-decoration:line-through">~${(cans*PPD*30).toFixed(0)} €</b> energetiniais.`;}
+document.querySelectorAll('#calcSeg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#calcSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calcMg=+b.dataset.mg;renderCalc();});
+const cr=document.getElementById('calcRange');cr.oninput=()=>{calcP=+cr.value;document.getElementById('calcRangeVal').textContent=calcP+(calcP===1?' paketėlis':(calcP<10?' paketėliai':' paketėlių'));renderCalc();};
+renderCalc();
+
+/* newsletter */
+document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();e.target.querySelector('input').value='';S.toast('Ačiū! Patikrink el. paštą 📩');};
+
+/* magnetic buttons */
+if(matchMedia('(hover:hover)').matches&&!reduceMotion){document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`;});b.addEventListener('mouseleave',()=>b.style.transform='');});}
+</script>
+</body>
+</html>
